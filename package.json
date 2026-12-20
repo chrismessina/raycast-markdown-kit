@@ -1,6 +1,6 @@
 {
   "name": "@chrismessina/raycast-markdown-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Markdown helpers for Raycast's Detail view: escape text so it shows literally, size and tint images safely, and build links and code blocks that hold",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
