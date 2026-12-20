@@ -1,0 +1,48 @@
+{
+  "name": "@chrismessina/raycast-markdown-kit",
+  "version": "0.1.0",
+  "description": "Markdown helpers for Raycast's Detail view: escape text so it shows literally, size and tint images safely, and build links and code blocks that hold",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm test",
+    "clean": "rm -rf dist"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "raycast",
+    "raycast-extension",
+    "markdown",
+    "escape",
+    "detail"
+  ],
+  "author": "Chris Messina",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrismessina/raycast-markdown-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chrismessina/raycast-markdown-kit/issues"
+  },
+  "homepage": "https://github.com/chrismessina/raycast-markdown-kit#readme"
+}
