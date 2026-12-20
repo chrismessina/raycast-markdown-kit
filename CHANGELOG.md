@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+The first version built and uploaded by GitHub Actions, with npm provenance linking the
+package to the commit and workflow run that produced it. No code changes since 0.1.0.
+
 ## 0.1.0
 
 First release: `escapeMarkdown`, `image`, `link`, `codeBlock` and
