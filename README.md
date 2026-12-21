@@ -68,9 +68,11 @@ parameters in the URL are replaced. Spaces and parentheses in the URL are percen
 
 ### `link(text, url, options?)`
 
-The URL goes in angle brackets. `for: "clipboard"` escapes the text with backslashes instead
-of references. Raycast's Detail view opens web links but does nothing with `raycast://`
-deeplinks.
+The URL goes in angle brackets, so parentheses in it can't end the link early.
+`for: "clipboard"` escapes the text with backslashes instead of references, and uses angle
+brackets only when the URL has parentheses, so a pasted link looks ordinary:
+`[Acme](https://example.com/acme)`. Raycast's Detail view opens web links but does nothing
+with `raycast://` deeplinks.
 
 ### `codeBlock(body, language?)` and `tableCell(text)`
 

@@ -48,7 +48,7 @@ test("link: < > and spaces in the URL are percent-encoded", () => {
 });
 
 test("link: for: 'clipboard' uses backslashes, which read cleanly when pasted elsewhere", () => {
-  assert.equal(link("[1] a*b", "https://x.test/a b", { for: "clipboard" }), "[\\[1\\] a\\*b](<https://x.test/a%20b>)");
+  assert.equal(link("[1] a*b", "https://x.test/a b", { for: "clipboard" }), "[\\[1\\] a\\*b](https://x.test/a%20b)");
 });
 
 test("codeBlock: the fence is longer than any backtick run inside, so the block can't break open", () => {
@@ -79,7 +79,7 @@ test("codeBlock: a language with a newline or backtick is refused (Codex review)
 });
 
 test("link: clipboard text escapes & too, so &copy; stays literal (Codex review)", () => {
-  assert.equal(link("&copy;", "https://x.test", { for: "clipboard" }), "[\\&copy;](<https://x.test>)");
+  assert.equal(link("&copy;", "https://x.test", { for: "clipboard" }), "[\\&copy;](https://x.test)");
 });
 
 test("link: percent escapes already in the URL are kept as they are (Codex review, round 2)", () => {
@@ -87,5 +87,15 @@ test("link: percent escapes already in the URL are kept as they are (Codex revie
 });
 
 test("link: a lone carriage return in clipboard text can't split the link (Codex review, round 2)", () => {
-  assert.equal(link("a\r\rb", "https://x.test", { for: "clipboard" }), "[a b](<https://x.test>)");
+  assert.equal(link("a\r\rb", "https://x.test", { for: "clipboard" }), "[a b](https://x.test)");
+});
+
+test("link: clipboard links skip the angle brackets unless the URL has parentheses", () => {
+  assert.equal(link("Acme", "https://x.test/company/1", { for: "clipboard" }), "[Acme](https://x.test/company/1)");
+  assert.equal(link("Foo", "https://x.test/wiki/Foo_(bar)", { for: "clipboard" }), "[Foo](<https://x.test/wiki/Foo_(bar)>)");
+  assert.equal(link("x", "https://x.test/a)b", { for: "clipboard" }), "[x](<https://x.test/a)b>)");
+});
+
+test("link: links shown in Raycast keep the angle brackets", () => {
+  assert.equal(link("Acme", "https://x.test/company/1"), "[Acme](<https://x.test/company/1>)");
 });

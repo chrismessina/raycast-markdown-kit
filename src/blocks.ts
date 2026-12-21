@@ -53,14 +53,19 @@ export interface LinkOptions {
 }
 
 /**
- * A link. The URL goes in angle brackets, so parentheses in it can't end the link early.
+ * A link. The URL goes in angle brackets, so parentheses in it can't end the link early; a
+ * clipboard link uses them only when the URL has parentheses.
  * Raycast's Detail view opens web links but ignores `raycast://` deeplinks.
  */
 export function link(text: string, url: string, options: LinkOptions = {}): string {
-  const label =
-    options.for === "clipboard" ? escapeLinkTextForClipboard(text) : escapeMarkdown(text, { newlines: "space" });
-    // Angle brackets let parentheses stay as written.
-  return `[${label}](<${destination(url, { keepParentheses: true })}>)`;
+  const dest = destination(url, { keepParentheses: true });
+  // Angle brackets let parentheses stay as written. Raycast always gets them; a clipboard
+  // link gets them only when the URL has parentheses, so pasted links look ordinary.
+  if (options.for === "clipboard") {
+    const label = escapeLinkTextForClipboard(text);
+    return /[()]/.test(dest) ? `[${label}](<${dest}>)` : `[${label}](${dest})`;
+  }
+  return `[${escapeMarkdown(text, { newlines: "space" })}](<${dest}>)`;
 }
 
 /** A fenced code block whose fence is longer than any backtick run in the body. */
