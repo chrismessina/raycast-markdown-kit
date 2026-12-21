@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
 
 `link(text, url, { for: "clipboard" })` leaves out the angle brackets around the URL unless
 the URL has parentheses, so a pasted link reads `[Acme](https://example.com/acme)` instead of
